@@ -9,17 +9,17 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <h3 className="text-lg font-bold">
-            <span className="text-brand-blue">True</span>
-            <span className="text-brand-green">Lawn</span>
+            <span className="text-brand-stone">True</span>
+            <span className="text-brand-sage">Lawn</span>
           </h3>
           <p className="mt-2 text-sm text-white/70">{business.tagline}</p>
           <p className="mt-4 text-sm text-white/70">
-            {business.yearsInBusiness}{" "}
-            years of professional lawn care and pressure washing.
+            {business.yearsInBusiness}+ years of professional lawn care,
+            landscaping, hardscaping, and pressure washing.
           </p>
           <a
             href={business.phoneHref}
-            className="mt-4 inline-block font-semibold text-brand-green"
+            className="mt-4 inline-block font-semibold text-brand-sage"
           >
             {business.phone}
           </a>
@@ -42,7 +42,7 @@ export default function Footer() {
         <div>
           <h4 className="font-semibold mb-3">Service Areas</h4>
           <ul className="grid grid-cols-2 gap-x-2 gap-y-2 text-sm text-white/70">
-            {serviceAreas.map((city) => (
+            {serviceAreas.slice(0, 8).map((city) => (
               <li key={city}>
                 <Link
                   href={`/areas/${slugifyCity(city)}`}
@@ -53,6 +53,12 @@ export default function Footer() {
               </li>
             ))}
           </ul>
+          <Link
+            href="/areas"
+            className="mt-3 inline-block text-sm font-semibold text-brand-sage hover:underline"
+          >
+            View All Service Areas →
+          </Link>
         </div>
 
         <div>
@@ -61,7 +67,7 @@ export default function Footer() {
           <p className="text-sm text-white/70 mt-2">Free estimates. Request a quote.</p>
           <Link
             href="/contact"
-            className="mt-4 inline-block rounded-md bg-brand-green px-4 py-2 text-sm font-bold text-white"
+            className="mt-4 inline-block rounded-md bg-brand-sage px-4 py-2 text-sm font-bold text-white"
           >
             Request a Quote
           </Link>

@@ -7,7 +7,7 @@ export default function LocalBusinessSchema() {
     name: business.fullName,
     alternateName: business.name,
     description:
-      "Professional lawn care and pressure washing services in the Birmingham, Alabama area.",
+      "Professional lawn care, landscaping, hardscaping, and pressure washing services in the Greater Birmingham, Alabama area.",
     telephone: business.phoneHref.replace("tel:", ""),
     areaServed: serviceAreas.map((city) => ({
       "@type": "City",

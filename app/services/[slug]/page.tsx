@@ -55,18 +55,22 @@ export default async function ServiceDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <p className="text-sm font-semibold uppercase tracking-wide text-brand-green">
-        Service
-      </p>
-      <h1 className="mt-2 text-4xl font-extrabold text-brand-dark">
-        {service.name}
-      </h1>
-      <p className="mt-4 text-lg text-black/70">{service.description}</p>
+      <div className="text-center">
+        <p className="text-sm font-semibold uppercase tracking-wide text-brand-sage">
+          Service
+        </p>
+        <h1 className="mt-2 text-4xl font-extrabold text-brand-dark">
+          {service.name}
+        </h1>
+        <p className="mt-4 text-lg text-black/70 max-w-2xl mx-auto">
+          {service.description}
+        </p>
+      </div>
 
-      <div className="mt-8 flex flex-wrap gap-4">
+      <div className="mt-8 flex flex-wrap justify-center gap-4">
         <a
           href={business.phoneHref}
-          className="rounded-md bg-brand-green px-6 py-3 font-bold text-white"
+          className="rounded-md bg-brand-sage px-6 py-3 font-bold text-white"
         >
           Call {business.phone}
         </a>
@@ -78,7 +82,7 @@ export default async function ServiceDetailPage({
         </Link>
       </div>
 
-      <div className="mt-12 rounded-xl bg-black/[.03] p-8">
+      <div className="mt-12 rounded-xl bg-black/[.03] p-8 text-center">
         <h2 className="text-xl font-bold text-brand-dark">
           Available Across Jefferson County
         </h2>
@@ -90,7 +94,7 @@ export default async function ServiceDetailPage({
             <li key={city}>
               <Link
                 href={`/areas/${slugifyCity(city)}`}
-                className="text-brand-blue hover:underline"
+                className="text-brand-stone hover:underline"
               >
                 {city}
               </Link>
@@ -99,7 +103,7 @@ export default async function ServiceDetailPage({
         </ul>
       </div>
 
-      <p className="mt-8 text-sm text-black/50">
+      <p className="mt-8 text-sm text-black/50 text-center">
         ${business.minimumCharge} minimum. Free estimates. All work backed by
         our satisfaction guarantee.
       </p>

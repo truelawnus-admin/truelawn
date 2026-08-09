@@ -1,34 +1,38 @@
+import Image from "next/image";
 import type { Metadata } from "next";
-import { business } from "@/lib/business";
+import { business, galleryImages } from "@/lib/business";
 
 export const metadata: Metadata = {
-  title: "Before & After Gallery",
+  title: "Our Work",
   description:
-    "See before-and-after photos of True Lawn's lawn care and pressure washing work in Birmingham, AL.",
+    "See recent lawn care, landscaping, and pressure washing work by True Lawn in Birmingham, AL and the surrounding area.",
   alternates: { canonical: "/gallery" },
 };
-
-// TODO: replace with real before/after photos once the client provides them.
-const placeholders = Array.from({ length: 6 });
 
 export default function GalleryPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="text-4xl font-extrabold text-brand-dark">
-        Before &amp; After
-      </h1>
-      <p className="mt-3 max-w-2xl text-black/60">
-        A look at recent lawn care and pressure washing work across the
-        Birmingham area. Photos coming soon.
-      </p>
+      <div className="text-center">
+        <h1 className="text-4xl font-extrabold text-brand-dark">Our Work</h1>
+        <p className="mt-3 max-w-2xl mx-auto text-black/60">
+          A look at recent lawn care, landscaping, and pressure washing
+          projects across the Greater Birmingham area.
+        </p>
+      </div>
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {placeholders.map((_, i) => (
+        {galleryImages.map((image) => (
           <div
-            key={i}
-            className="flex aspect-[4/3] items-center justify-center rounded-lg border border-dashed border-black/20 bg-black/[.03] text-sm text-black/40"
+            key={image.src}
+            className="relative aspect-[4/3] overflow-hidden rounded-lg border border-black/10 bg-black/[.03]"
           >
-            Photo coming soon
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              className="object-cover"
+            />
           </div>
         ))}
       </div>
@@ -36,7 +40,7 @@ export default function GalleryPage() {
       <div className="mt-12 text-center">
         <a
           href={business.phoneHref}
-          className="inline-block rounded-md bg-brand-green px-6 py-3 font-bold text-white"
+          className="inline-block rounded-md bg-brand-sage px-6 py-3 font-bold text-white"
         >
           Call {business.phone} for a Free Estimate
         </a>

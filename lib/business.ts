@@ -10,7 +10,7 @@ export const business = {
   minimumCharge: 70,
   hoursNote: "Open year-round",
   guarantee:
-    "We guarantee to come back and fix anything you're unhappy with.",
+    "If you're ever unsatisfied with a job, we'll come back and make it right at no additional charge.",
   quoteOnly: true,
   baseCity: "Oak Grove, AL",
   serviceRadiusNote: "within about an hour of Oak Grove",
@@ -18,18 +18,27 @@ export const business = {
 
 export const owners = [
   {
-    name: "Owner Name",
+    name: "Ethan",
     role: "Owner",
-    email: "owner1@truelawn.us",
+    email: "TrueLawnofficial@gmail.com",
     phone: business.phone,
     phoneHref: business.phoneHref,
+    photo: "/team/ethan.jpg",
+  },
+] as const;
+
+export const galleryImages = [
+  {
+    src: "/gallery/work-1.jpg",
+    alt: "Freshly mowed and edged lawn at a brick home in Jefferson County, AL",
   },
   {
-    name: "Owner Name",
-    role: "Owner",
-    email: "owner2@truelawn.us",
-    phone: business.phone,
-    phoneHref: business.phoneHref,
+    src: "/gallery/work-2.jpg",
+    alt: "Mowed lawn maintained by True Lawn at a two-story home in the Birmingham, AL area",
+  },
+  {
+    src: "/gallery/work-3.jpg",
+    alt: "Manicured lawn edging along the driveway of a brick ranch home",
   },
 ] as const;
 
@@ -38,49 +47,57 @@ export const services = [
     slug: "lawn-maintenance",
     name: "Lawn Maintenance",
     shortDescription:
-      "Weekly or bi-weekly mowing, edging, and trimming to keep your lawn looking sharp all season.",
+      "Weekly and bi-weekly mowing, edging, and trimming that keep your lawn healthy and looking its best all season.",
     description:
-      "Consistent, on-schedule mowing with clean edging and trimming around beds, fences, and walkways, available weekly or bi-weekly. We adjust cutting height and frequency to the season so your lawn stays healthy, not just short.",
+      "Our lawn maintenance service covers precise mowing, clean edging along driveways and walkways, and detailed trimming around fences and beds your mower can't reach. We adjust cutting height and frequency with the seasons, so your grass stays healthy, not just short. Available on a weekly or bi-weekly schedule.",
   },
   {
     slug: "landscaping",
     name: "Landscaping",
     shortDescription:
-      "Bed care, mulching, and pruning to keep your landscape looking sharp.",
+      "Bed maintenance, fresh mulch, and pruning that keep your landscape as sharp as your lawn.",
     description:
-      "Bed cultivation, fresh mulch, and pruning/shaping of shrubs and perennials to keep your landscape as sharp as your lawn.",
+      "From seasonal mulching to shaping shrubs and perennials, our landscaping service keeps your beds clean, healthy, and looking their best throughout the year.",
+  },
+  {
+    slug: "hardscaping",
+    name: "Hardscaping",
+    shortDescription:
+      "Patios, walkways, retaining walls, and flower beds built to last.",
+    description:
+      "We design and build hardscape features that add lasting function and value to your property, including paver patios, walkways, retaining walls, and custom flower bed construction.",
   },
   {
     slug: "pressure-washing",
     name: "Pressure Washing",
     shortDescription:
-      "Driveways, sidewalks, siding, decks, and fences cleaned like new.",
+      "Driveways, siding, decks, and fences cleaned safely and thoroughly.",
     description:
-      "Professional pressure washing for driveways, walkways, siding, decks, fences, and other exterior surfaces. We use the right pressure and technique for each surface so it gets clean without damage.",
+      "Our pressure washing service restores driveways, walkways, siding, decks, and fences using the right pressure and technique for each surface, so you get a deep clean without damage.",
   },
   {
     slug: "junk-removal",
     name: "Junk Removal",
     shortDescription:
-      "Yard debris, old furniture, and other junk hauled away.",
+      "Yard debris, old furniture, and unwanted items hauled away quickly.",
     description:
-      "Yard waste, old furniture, and general junk removed and hauled off so your property stays clear and in pristine condition.",
+      "We remove yard waste, old furniture, and general junk so your property stays clean, safe, and in pristine condition.",
   },
   {
     slug: "gutter-cleaning",
     name: "Gutter Cleaning",
     shortDescription:
-      "Spring and fall gutter cleaning to keep water flowing away from your home.",
+      "Seasonal gutter cleaning that protects your roof and foundation.",
     description:
-      "Seasonal gutter cleaning (spring and fall) to clear leaves and debris so water drains properly away from your roof and foundation.",
+      "Clogged gutters can lead to costly water damage. Our spring and fall gutter cleaning clears out leaves and debris so water drains properly away from your roof and foundation.",
   },
   {
     slug: "seasonal-cleanup",
     name: "Spring & Fall Cleanup",
     shortDescription:
-      "Power raking, bed clean-up, and debris removal between seasons.",
+      "Comprehensive seasonal cleanup that prepares your yard for the months ahead.",
     description:
-      "Full spring and fall cleanups including power raking, turf and bed clean-up, cutting back perennials, pruning, and off-site debris disposal.",
+      "Our spring and fall cleanups include power raking, bed clean-up, cutting back perennials, pruning, and complete debris removal, leaving your property ready for the new season.",
   },
 ] as const;
 
@@ -97,6 +114,19 @@ export const serviceAreas = [
   "Adamsville",
   "Mulga",
   "Jefferson County",
+  "Alabaster",
+  "Maylene",
+  "Concord",
+  "Sylvan Springs",
+  "Jasper",
+  "Dora",
+  "West Jefferson",
+  "Adger",
+  "Helena",
+  "Pelham",
+  "Homewood",
+  "Vestavia Hills",
+  "Calera",
 ] as const;
 
 export function slugifyCity(city: string) {

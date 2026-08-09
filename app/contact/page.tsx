@@ -4,7 +4,7 @@ import { business, services } from "@/lib/business";
 export const metadata: Metadata = {
   title: "Get a Free Quote",
   description:
-    "Request a free lawn care or pressure washing estimate from True Lawn. Call or send your details and we'll respond within an hour.",
+    "Request a free lawn care, landscaping, hardscaping, or pressure washing estimate from True Lawn. Call, text, or send your details and we'll respond within an hour.",
   alternates: { canonical: "/contact" },
 };
 
@@ -15,18 +15,20 @@ const FORMSPREE_ID = "YOUR_FORM_ID";
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-16">
-      <h1 className="text-4xl font-extrabold text-brand-dark">
-        Get a Free Quote
-      </h1>
-      <p className="mt-3 max-w-2xl text-black/60">
-        Prefer to talk? Call or text us directly — we respond within an
-        hour.
-      </p>
+      <div className="text-center">
+        <h1 className="text-4xl font-extrabold text-brand-dark">
+          Get a Free Quote
+        </h1>
+        <p className="mt-3 max-w-2xl mx-auto text-black/60">
+          Prefer to talk? Call or text us directly. We respond within an
+          hour.
+        </p>
+      </div>
 
-      <div className="mt-6 flex flex-wrap gap-4">
+      <div className="mt-6 flex flex-wrap justify-center gap-4">
         <a
           href={business.phoneHref}
-          className="inline-block rounded-md bg-brand-green px-6 py-3 font-bold text-white"
+          className="inline-block rounded-md bg-brand-sage px-6 py-3 font-bold text-white"
         >
           Call {business.phone}
         </a>
@@ -102,7 +104,7 @@ export default function ContactPage() {
 
         <button
           type="submit"
-          className="rounded-md bg-brand-blue px-6 py-3 font-bold text-white hover:brightness-95 transition"
+          className="rounded-md bg-brand-stone px-6 py-3 font-bold text-white hover:brightness-95 transition"
         >
           Request My Free Quote
         </button>

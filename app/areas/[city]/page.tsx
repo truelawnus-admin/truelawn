@@ -26,8 +26,8 @@ export async function generateMetadata({
   if (!city) return {};
 
   return {
-    title: `Lawn Care & Pressure Washing in ${city}, AL`,
-    description: `True Lawn provides professional lawn mowing and pressure washing for homes and businesses in ${city}, AL. Free estimates, satisfaction guaranteed.`,
+    title: `Lawn Care & Landscaping in ${city}, AL`,
+    description: `True Lawn provides professional lawn care, landscaping, hardscaping, and pressure washing for homes and businesses in ${city}, AL. Free estimates, satisfaction guaranteed.`,
     alternates: { canonical: `/areas/${slugifyCity(city)}` },
   };
 }
@@ -43,23 +43,26 @@ export default async function CityPage({
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-16">
-      <p className="text-sm font-semibold uppercase tracking-wide text-brand-green">
-        Service Area
-      </p>
-      <h1 className="mt-2 text-4xl font-extrabold text-brand-dark">
-        Lawn Care &amp; Pressure Washing in {city}, AL
-      </h1>
-      <p className="mt-4 text-lg text-black/70">
-        True Lawn has provided {business.yearsInBusiness}{" "}
-        years of professional lawn care and pressure washing to homeowners,
-        businesses, and HOAs in {city}. Every job starts with a free estimate
-        and is backed by our guarantee: {business.guarantee.toLowerCase()}
-      </p>
+      <div className="text-center">
+        <p className="text-sm font-semibold uppercase tracking-wide text-brand-sage">
+          Service Area
+        </p>
+        <h1 className="mt-2 text-4xl font-extrabold text-brand-dark">
+          Lawn Care &amp; Landscaping in {city}, AL
+        </h1>
+        <p className="mt-4 text-lg text-black/70 max-w-2xl mx-auto">
+          True Lawn has provided {business.yearsInBusiness}+ years of
+          professional lawn care, landscaping, hardscaping, and pressure
+          washing to homeowners, businesses, and HOAs in {city}. Every job
+          starts with a free estimate and is backed by our guarantee:{" "}
+          {business.guarantee.toLowerCase()}
+        </p>
+      </div>
 
-      <div className="mt-8 flex flex-wrap gap-4">
+      <div className="mt-8 flex flex-wrap justify-center gap-4">
         <a
           href={business.phoneHref}
-          className="rounded-md bg-brand-green px-6 py-3 font-bold text-white"
+          className="rounded-md bg-brand-sage px-6 py-3 font-bold text-white"
         >
           Call {business.phone}
         </a>
@@ -71,7 +74,7 @@ export default async function CityPage({
         </Link>
       </div>
 
-      <div className="mt-12">
+      <div className="mt-12 text-center">
         <h2 className="text-xl font-bold text-brand-dark">
           Services Available in {city}
         </h2>
@@ -80,7 +83,7 @@ export default async function CityPage({
             <Link
               key={service.slug}
               href={`/services/${service.slug}`}
-              className="rounded-lg border border-black/10 p-4 hover:border-brand-green transition"
+              className="rounded-lg border border-black/10 p-4 hover:border-brand-sage transition"
             >
               <h3 className="font-semibold text-brand-dark">
                 {service.name}
@@ -93,18 +96,18 @@ export default async function CityPage({
         </div>
       </div>
 
-      <div className="mt-12 rounded-xl bg-black/[.03] p-8">
+      <div className="mt-12 rounded-xl bg-black/[.03] p-8 text-center">
         <h2 className="text-lg font-bold text-brand-dark">
           Also Serving Nearby
         </h2>
-        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+        <ul className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm">
           {serviceAreas
             .filter((c) => c !== city)
             .map((c) => (
               <li key={c}>
                 <Link
                   href={`/areas/${slugifyCity(c)}`}
-                  className="text-brand-blue hover:underline"
+                  className="text-brand-stone hover:underline"
                 >
                   {c}
                 </Link>
